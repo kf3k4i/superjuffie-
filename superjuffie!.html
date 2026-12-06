@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <title>Break-in box Superjuffie!</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    .credit {
+      position: absolute;
+      bottom: 10px;
+      width: 100%;
+      text-align: center;
+      font-weight: bold;
+      font-size: 0.7rem;
+    }
+    .hhh {
+      width: 100%;
+      position: relative;
+      text-align: center;
+    }
+    #STTT {
+      position: relative;
+      background: #F000B0;
+      color: white;
+      height: 36px;
+      border: 2px solid black;
+      border-radius: 6px;
+      transform-origin: center; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .space {
+      width: 10px;
+    }
+    #miep {
+      display: flex;
+      justify-content: center;
+      z-index: 2;
+    }
+    #start {
+      font-weight: bold;
+      position: relative;
+      background: #F000B0;
+      color: white;
+      height: 36px;
+      border: 2px solid black;
+      border-radius: 6px;
+      transform-origin: center; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      left: 50%;
+      transform: translateX(-50%);
+      cursor: pointer;
+    }
+    #start-btn, #stop-btn {
+      font-weight: bold;
+      position: relative;
+      background: #F000B0;
+      color: white;
+      height: 36px;
+      border: 2px solid black;
+      border-radius: 6px;
+      transform-origin: center; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    #timer {
+      z-index: 2;
+      display: none;
+      align-items: center;
+      justify-content: space-evenly;
+      position: relative;
+      background: white;
+      height: 160px;
+      width: 80%;
+      border: 4px solid black;
+      border-radius: 16px;
+      font-weight: bold;
+      left: 10%;
+    }
+    #timer-display {
+      position: relative;
+      background: #F000B0;
+      color: white;
+      height: 50px;
+      width: 100px;
+      border: 2px solid black;
+      border-radius: 6px;
+      transform-origin: center; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    * {
+      font-family: Helvetica;
+    }
+    body {
+      background-color: #f4f6fb;
+      background-image: radial-gradient(#F000B0 2px, transparent 2px);
+      background-size: 20px 20px;
+      display: flex;
+      justify-content: center;
+    }
+    #tekst {
+      text-align: center;
+      color: #12263A;
+      font-weight: bold;
+    }
+    #tekst1 {
+      text-align: center;
+      left: 10px;
+      color: #12263A;
+    }
+    #tekst2 {
+      transform-origin: center; 
+      height: 30px;
+      width: 200px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.3rem;
+      position: relative;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    #title {
+      text-align: center;
+      color: #12263A;
+    }
+    #submit, #STTT, #download-zip-btn {
+      position: relative;
+      background: #F000B0;
+      color: white;
+      height: 36px;
+      border: 2px solid black;
+      border-radius: 6px;
+      transform-origin: center; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      left: 50%;
+      transform: translateX(-50%);
+      font-weight: bold;
+      cursor: pointer;
+      padding: 0 16px;
+    }
+    #code, #klasInput {
+      position: relative;
+      color: black;
+      border: 2px solid black;
+      height: 30px;
+      border-radius: 6px;
+      transform-origin: center; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      background: white;
+    }
+    #namenInput {
+      position: relative;
+      left: 50%;
+      transform: translateX(-50%);
+      color: black;
+      border: 2px solid black;
+      border-radius: 6px;
+      width: 320px;
+      height: 180px;
+      padding: 8px;
+      background: white;
+      resize: vertical;
+    }
+    .dierkes {
+      transform-origin: center; 
+      border: 3px solid black;
+      border-radius: 6px 2px 6px 2px;
+      height: 30px;
+      width: 200px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.3rem;
+      position: relative;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .bericht {
+      z-index: 2;
+      position: absolute;
+      background: white;
+      height: 160px;
+      width: 80%;
+      border: 4px solid black;
+      border-radius: 16px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      top: 1000px;
+      justify-content: center;
+      text-align: center;
+      padding: 10px;
+    }
+    .superjuffie {
+      position: relative;
+      width: 700px;
+      height: 1200px;
+      border: 4px solid black;
+      background: #E0F7FA;
+      border-radius: 10px 10px 10px 10px;
+    }
+    #diploma-sectie {
+      display: none;
+    }
+    #foutmelding, #statusTekst {
+      text-align: center;
+      color: #F000B0;
+      font-weight: bold;
+      height: 22px;
+    }
+    @media (min-width: 431px) {
+      .bericht {
+        display: none;
+      }
+    }
+    @media (max-width: 431px) {
+      .superjuffie {
+        display: none;
+      }
+      .bericht {
+        display: flex;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bericht" id="bericht">Het lijkt erop dat je scherm te klein is! Schakel over naar een groter scherm voor een betere ervaring.</div>
+
+  <div class="superjuffie" id="superjuffie">
+    <h1 id="title">Break-in box Superjuffie!</h1>
+
+    <!-- Puzzel & Timer -->
+    <div id="puzzel-sectie">
+      <br><br>
+      <p id="tekst">Lukt het om de break-in box optelossen??</p>
+      <p id="tekst">Op deze webpagina staat de timer en kan je de eind code invullen!</p>
+      <br><br>
+      <h3 class='hhh'>Timer</h3>
+      <p class='hhh'>De break-in box moet worden opgelost binnen 15 minuten!</p>
+      <p class='hhh'>Als de timer gestart is kan hij niet worden gepauzeert.</p>
+      <h4 class='hhh'>Veel succes!</h4>
+      <button id="start">start timer</button>
+      <br>
+      <div id="timer">
+        <button id="start-btn">Start</button>
+        <div id="timer-display">00:15:00</div>
+        <button id="stop-btn">Stop</button>
+      </div>
+      <p id="tekst1">Zet de namen van alle dieren op alfabetische volgorde,</p>
+      <p id="tekst1">zet daarna de getallen in dezelfde volgorde.</p>
+      <h3 id="tekst1">Puzzelen maar!</h3>
+      <br>
+      <p id="tekst2">Bijvoorbeeld zo:   </p>
+      <div class="dierkes">3   ara's</div>
+      <br>
+      <div class="dierkes">2   beren</div>
+      <br><br>
+      <p id="tekst">Vul hier de code in:</p>
+      <input type="number" id="code" placeholder="bijv. 123456">
+      <br>
+      <button id="submit">controleer</button>
+      <p id="foutmelding"></p>
+    </div>
+
+    <div id="diploma-sectie">
+      <br><br>
+      <h2 id="title">Gefeliciteerd! De code is goed!</h2>
+      <p id="tekst">Jullie hebben de break-in box opgelost!</p>
+      <p id="tekst1">Vul de klas en alle namen onder elkaar in om alle diploma's als ZIP te downloaden.</p>
+      <br>
+      <p id="tekst">Klas / groep:</p>
+      <input type="text" id="klasInput" placeholder="bijv. Groep 6A">
+      <br><br>
+      <p id="tekst">Namen van de leerlingen (1 naam per regel):</p>
+      <textarea id="namenInput" placeholder="Joep Smit&#10;Daan de Vries&#10;Emma Bakker"></textarea>
+      <br><br>
+      <button id="download-zip-btn">Download alle diploma's (.zip)</button>
+      <p id="statusTekst"></p>
+    </div>
+
+    <p class="credit">Een break-in box van het technasium van het Ichthus Lyceum Driehuis.</p>
+  </div>
+  <script>
+    let JC = false;
+    const submitBtn = document.getElementById('submit');
+    const geheimeCode = '290345';
+    const codeInput = document.getElementById('code');
+    let sec = 900;
+    const start = document.getElementById('start-btn');
+    const stop = document.getElementById('stop-btn');
+    const timer = document.getElementById('timer-display');
+    const ST = document.getElementById('start');
+    const display = document.getElementById('timer');
+    let aan = false;
+    let updaten;
+    let open = false;
+
+    ST.onclick = function () {
+      if (open === false) {
+        display.style.display = 'flex';
+        open = true;
+      } else {
+        display.style.display = 'none';
+        open = false;
+      }
+    };
+
+    function formatTijd(totaalSeconden) {
+      const uren = String(Math.floor(totaalSeconden / 3600)).padStart(2, '0');
+      const minuten = String(Math.floor((totaalSeconden % 3600) / 60)).padStart(2, '0');
+      const seconden = String(totaalSeconden % 60).padStart(2, '0');
+      return `${uren}:${minuten}:${seconden}`;
+    }
+
+    start.onclick = function () {
+      if (!aan && sec > 0) {
+        aan = true;
+        updaten = setInterval(function () {
+          sec--;
+          timer.textContent = formatTijd(sec);
+          if (sec <= 0) {
+            clearInterval(updaten);
+            aan = false;
+            timer.textContent = "00:00:00";
+            alert("De tijd is om!");
+          }
+        }, 1000);
+      }
+    };
+
+    stop.onclick = function () {
+      clearInterval(updaten);
+      aan = false;
+    };
+
+    submitBtn.onclick = function () {
+      const ingevoerdeCode = codeInput.value.trim();
+      const foutmelding = document.getElementById('foutmelding');
+
+      if (ingevoerdeCode === geheimeCode) {
+        JC = true;
+        clearInterval(updaten);
+        aan = false;
+        foutmelding.textContent = "";
+        document.getElementById('puzzel-sectie').style.display = 'none';
+        document.getElementById('diploma-sectie').style.display = 'block';
+      } else {
+        foutmelding.textContent = "Helaas, dat is niet de juiste code. Probeer het nog eens!";
+      }
+    };
+
+    // --- Diploma tekenen op canvas (A4 verhouding) ---
+    function tekenAfgerondVak(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    async function maakDiplomaPNG(naam, klas) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1240;
+      canvas.height = 1754;
+      const ctx = canvas.getContext('2d');
+
+      // 1. Roze en groene verticale strepen (7 banen)
+      const baanBreedte = canvas.width / 7;
+      for (let i = 0; i < 7; i++) {
+        ctx.fillStyle = (i % 2 === 0) ? '#f769be' : '#66d95b';
+        ctx.fillRect(i * baanBreedte, 0, baanBreedte + 1, canvas.height);
+      }
+
+      // 2. Crèmekleurige vakken
+      ctx.fillStyle = '#f6f4e4';
+      tekenAfgerondVak(ctx, 85, 80, 1070, 210, 45);
+      tekenAfgerondVak(ctx, 130, 460, 980, 310, 45);
+      tekenAfgerondVak(ctx, 130, 825, 980, 175, 45);
+      tekenAfgerondVak(ctx, 85, 1480, 1070, 180, 45);
+
+      // 3. Teksten
+      const fontNaam = document.fonts.check('16px "Dancing Script"')
+        ? '"Dancing Script", cursive'
+        : 'Georgia, "Brush Script MT", cursive';
+
+      ctx.fillStyle = '#2b2b2b';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      // Titel
+      ctx.font = `bold 84px ${fontNaam}`;
+      ctx.fillText('Diploma break-in box', canvas.width / 2, 185);
+
+      // Middentekst met klas
+      ctx.font = `54px ${fontNaam}`;
+      ctx.fillText(`Klas/groep: ${klas}   heeft met succes`, canvas.width / 2, 540);
+      ctx.fillText('de break-in box over het boek', canvas.width / 2, 615);
+      ctx.fillText("'Superjuffie' opgelost.", canvas.width / 2, 690);
+
+      // Naam achter "Aan:"
+      ctx.textAlign = 'left';
+      ctx.font = `56px ${fontNaam}`;
+      ctx.fillText('Aan:', 195, 912);
+
+      ctx.fillStyle = '#d6288f';
+      ctx.font = `bold 68px ${fontNaam}`;
+      ctx.fillText(naam, 330, 912);
+
+      // Voettekst
+      ctx.fillStyle = '#2b2b2b';
+      ctx.textAlign = 'center';
+      ctx.font = `52px ${fontNaam}`;
+      ctx.fillText('Uitgereikt door break-in box Superjuffie', canvas.width / 2, 1570);
+
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+      const buffer = await blob.arrayBuffer();
+      return new Uint8Array(buffer);
+    }
+
+    // --- Ingebouwde ZIP-maker (geen externe scripts nodig) ---
+    const crcTabel = new Uint32Array(256);
+    for (let i = 0; i < 256; i++) {
+      let c = i;
+      for (let k = 0; k < 8; k++) {
+        c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      }
+      crcTabel[i] = c;
+    }
+
+    function berekenCRC32(data) {
+      let crc = 0xFFFFFFFF;
+      for (let i = 0; i < data.length; i++) {
+        crc = crcTabel[(crc ^ data[i]) & 0xFF] ^ (crc >>> 8);
+      }
+      return (crc ^ 0xFFFFFFFF) >>> 0;
+    }
+
+    function maakZipBlob(bestanden) {
+      const encoder = new TextEncoder();
+      const lokaleDelen = [];
+      const centraleDelen = [];
+      let offset = 0;
+
+      for (const bestand of bestanden) {
+        const naamBytes = encoder.encode(bestand.naam);
+        const data = bestand.data;
+        const crc = berekenCRC32(data);
+
+        // Local file header
+        const localHeader = new Uint8Array(30 + naamBytes.length);
+        const lv = new DataView(localHeader.buffer);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true);
+        lv.setUint16(8, 0, true);
+        lv.setUint16(10, 0, true);
+        lv.setUint16(12, 0, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, data.length, true);
+        lv.setUint32(22, data.length, true);
+        lv.setUint16(26, naamBytes.length, true);
+        lv.setUint16(28, 0, true);
+        localHeader.set(naamBytes, 30);
+
+        lokaleDelen.push(localHeader, data);
+
+        // Central directory header
+        const centralHeader = new Uint8Array(46 + naamBytes.length);
+        const cv = new DataView(centralHeader.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, data.length, true);
+        cv.setUint32(24, data.length, true);
+        cv.setUint16(28, naamBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+        centralHeader.set(naamBytes, 46);
+
+        centraleDelen.push(centralHeader);
+        offset += localHeader.length + data.length;
+      }
+
+      const centralSize = centraleDelen.reduce((som, deel) => som + deel.length, 0);
+      const endRecord = new Uint8Array(22);
+      const ev = new DataView(endRecord.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, bestanden.length, true);
+      ev.setUint16(10, bestanden.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+
+      return new Blob([...lokaleDelen, ...centraleDelen, endRecord], { type: 'application/zip' });
+    }
+
+    // --- Knop actie: maak alle diploma's en download ZIP ---
+    document.getElementById('download-zip-btn').onclick = async function () {
+      const status = document.getElementById('statusTekst');
+      const klas = document.getElementById('klasInput').value.trim() || "__________";
+      const namen = document.getElementById('namenInput').value
+        .split('\n')
+        .map(n => n.trim())
+        .filter(n => n.length > 0);
+
+      if (namen.length === 0) {
+        alert("Vul eerst minimaal één naam in!");
+        return;
+      }
+
+      status.textContent = "Bezig met maken van het ZIP-bestand...";
+
+      try {
+        await document.fonts.ready;
+        const bestanden = [];
+
+        for (let i = 0; i < namen.length; i++) {
+          const naam = namen[i];
+          const veiligeNaam = naam.replace(/[<>:"/\\|?*]/g, '').trim() || `Leerling_${i + 1}`;
+          const pngBytes = await maakDiplomaPNG(naam, klas);
+          bestanden.push({
+            naam: `Diploma - ${veiligeNaam}.png`,
+            data: pngBytes
+          });
+        }
+
+        const zipBlob = maakZipBlob(bestanden);
+        const url = URL.createObjectURL(zipBlob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = klas !== "__________"
+          ? `Diplomas-Superjuffie-${klas.replace(/[<>:"/\\|?*]/g, '')}.zip`
+          : 'Diplomas-Superjuffie.zip';
+
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+
+        status.textContent = `Gelukt! ${namen.length} diploma('s) gedownload als ZIP.`;
+      } catch (err) {
+        status.textContent = "Fout bij maken van ZIP: " + err.message;
+      }
+    };
+  </script>
+</body>
+</html>
